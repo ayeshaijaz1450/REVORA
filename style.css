@@ -1,0 +1,916 @@
+/* REVORA - COMPLETE STYLESHEET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --background: #131e2b;
+    --card-bg: #192738;
+    --secondary-bg: #1a293a;
+    --silver: #dce3e9;
+    --muted: #a5b0bb;
+    --ice-blue: #a6cbed;
+    --border: rgba(220, 227, 233, 0.14);
+}
+
+body {
+    background: var(--background);
+    color: #e8edf2;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    min-height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #131e2b;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mark {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--ice-blue);
+    color: var(--ice-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 4px;
+    color: #f0f3f6;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.navbar a {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #c1cbd4;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--ice-blue);
+}
+
+.header-button {
+    padding: 12px 19px;
+    border: 1px solid var(--ice-blue);
+    color: var(--ice-blue);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    transition: 0.3s;
+}
+
+.header-button:hover {
+    background: var(--ice-blue);
+    color: var(--background);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 640px;
+    height: 82vh;
+    max-height: 760px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-slider,
+.hero-slide,
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slide {
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: heroSlider 18s infinite;
+}
+
+.slide-one {
+    background-image: url("images/Bugatti Chiron Super Sport.jpeg");
+    animation-delay: 0s;
+}
+
+.slide-two {
+    background-image: url("images/Ferrari SF90 Stradale.jpeg");
+    animation-delay: 6s;
+}
+
+.slide-three {
+    background-image: url("images/Lamborghini Aventador SVJ.jpeg");
+    animation-delay: 12s;
+}
+
+@keyframes heroSlider {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    5% {
+        opacity: 1;
+    }
+    28% {
+        opacity: 1;
+    }
+    33% {
+        opacity: 0;
+        transform: scale(1.06);
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(10, 19, 29, 0.94) 0%,
+        rgba(10, 19, 29, 0.76) 45%,
+        rgba(10, 19, 29, 0.20) 100%
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-left: 10%;
+    max-width: 680px;
+}
+
+.hero-small,
+.section-label {
+    color: var(--ice-blue);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+.hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin: 24px 0;
+    color: #f1f3f5;
+}
+
+.hero-description {
+    max-width: 410px;
+    color: #c1cbd4;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.primary-button {
+    display: inline-block;
+    padding: 15px 24px;
+    background: var(--ice-blue);
+    color: #142130;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background: #e3eff9;
+    transform: translateY(-3px);
+}
+
+.hero-bottom {
+    position: absolute;
+    z-index: 2;
+    bottom: 28px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    justify-content: space-between;
+    color: #c2ccd5;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+}
+
+/* GENERAL SECTIONS */
+
+.section-padding {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 45px;
+    gap: 25px;
+}
+
+.section-heading h2,
+.about-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-top: 12px;
+    color: var(--silver);
+}
+
+.section-heading h2 span,
+.about-content h2 span {
+    color: var(--ice-blue);
+}
+
+.section-intro {
+    max-width: 310px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* FEATURED SECTION */
+
+.featured {
+    background: #162333;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.featured-card {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    background: var(--card-bg);
+}
+
+.featured-card img {
+    height: 100%;
+    object-fit: contain;
+    background: #101a26;
+    transition: transform 0.6s ease;
+}
+
+.featured-card:hover img {
+    transform: scale(1.06);
+}
+
+.featured-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(8, 16, 25, 0.95),
+        transparent 70%
+    );
+}
+
+.featured-info {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    z-index: 2;
+}
+
+.featured-info span {
+    font-size: 9px;
+    color: var(--ice-blue);
+    letter-spacing: 2px;
+}
+
+.featured-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin: 7px 0 13px;
+}
+
+.featured-info a {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    color: #d4dce3;
+    transition: 0.3s;
+}
+
+.featured-info a:hover {
+    color: var(--ice-blue);
+}
+
+/* ABOUT SECTION */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+    background: var(--background);
+}
+
+.about-image {
+    height: 390px;
+    overflow: hidden;
+    background: var(--card-bg);
+}
+
+.about-image img {
+    height: 100%;
+    object-fit: contain;
+    background: #101a26;
+    transition: 0.6s;
+}
+
+.about-image:hover img {
+    transform: scale(1.04);
+}
+
+.about-content h2 {
+    font-size: 45px;
+    margin: 18px 0;
+}
+
+.about-content > p:not(.section-label) {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 15px;
+    max-width: 460px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--ice-blue);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--ice-blue);
+    padding-bottom: 8px;
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    color: white;
+    border-color: white;
+}
+
+/* COLLECTION SECTION */
+
+.collection {
+    background: #162333;
+}
+
+.collection-heading {
+    margin-bottom: 50px;
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 22px;
+}
+
+.car-card {
+    background: #1a293a;
+    border: 1px solid rgba(220, 227, 233, 0.09);
+    overflow: hidden;
+    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+
+.car-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(166, 203, 237, 0.5);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+}
+
+.car-image {
+    height: 220px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    background: #101a26;
+}
+
+.car-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.car-card:hover .car-image img {
+    transform: scale(1.04);
+}
+
+.car-number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(15, 27, 40, 0.85);
+    border: 1px solid rgba(220, 227, 233, 0.25);
+    color: var(--ice-blue);
+    padding: 6px 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.car-info {
+    padding: 21px 20px 22px;
+}
+
+.car-brand {
+    color: var(--ice-blue);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.car-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #e9edf1;
+    margin-bottom: 13px;
+    min-height: 29px;
+}
+
+.car-description {
+    list-style: none;
+    min-height: 75px;
+    margin-bottom: 15px;
+}
+
+.car-description li {
+    position: relative;
+    padding-left: 14px;
+    color: #aeb9c4;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.car-description li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--ice-blue);
+}
+
+.discover-link {
+    display: inline-block;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    color: var(--ice-blue);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    transition: 0.3s;
+}
+
+.discover-link:hover {
+    color: white;
+    letter-spacing: 2px;
+}
+
+/* CLOSING SECTION */
+
+.closing-section {
+    position: relative;
+    padding: 105px 8% 28px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 23, 35, 0.97),
+            rgba(12, 23, 35, 0.83)
+        ),
+        url("images/Lamborghini Aventador SVJ.jpeg") center/cover;
+    border-top: 1px solid rgba(166, 203, 237, 0.2);
+    border-bottom: 1px solid rgba(166, 203, 237, 0.2);
+}
+
+.closing-content {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.closing-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.12;
+    font-weight: 500;
+    color: #edf1f5;
+    margin: 22px 0 18px;
+    letter-spacing: 1px;
+}
+
+.closing-content h2 span {
+    color: var(--ice-blue);
+}
+
+.closing-content > p:not(.section-label) {
+    max-width: 470px;
+    margin: 0 auto 28px;
+    color: #b6c1cb;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.closing-button {
+    display: inline-block;
+    padding: 15px 25px;
+    background: var(--ice-blue);
+    color: #142130;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    transition: 0.3s;
+}
+
+.closing-button:hover {
+    background: #e7f1fa;
+    transform: translateY(-3px);
+}
+
+.closing-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid rgba(220, 227, 233, 0.17);
+    margin-top: 85px;
+    padding-top: 20px;
+    color: #aebbc7;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #0e1823;
+    padding: 65px 8% 22px;
+    border-top: 1px solid rgba(220, 227, 233, 0.1);
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 55px;
+}
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    letter-spacing: 5px;
+    color: #edf1f5;
+}
+
+.footer-logo span {
+    color: var(--ice-blue);
+}
+
+.footer-tagline {
+    font-size: 9px;
+    color: var(--ice-blue);
+    letter-spacing: 2px;
+    margin-top: 7px;
+}
+
+.footer-description {
+    max-width: 270px;
+    color: #94a2b0;
+    font-size: 11px;
+    line-height: 1.9;
+    margin-top: 22px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-column h4 {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #e3e9ef;
+    margin-bottom: 8px;
+}
+
+.footer-column a,
+.footer-column p {
+    color: #96a4b2;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--ice-blue);
+    padding-left: 4px;
+}
+
+.footer-contact p {
+    letter-spacing: 1.5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(220, 227, 233, 0.13);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: #82909e;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom a {
+    color: var(--ice-blue);
+    transition: 0.3s;
+}
+
+.footer-bottom a:hover {
+    color: white;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .header {
+        padding: 0 4%;
+    }
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .section-padding {
+        padding: 80px 5%;
+    }
+
+    .car-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about {
+        gap: 40px;
+    }
+
+    .footer-main {
+        gap: 25px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+    .header {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo-text {
+        font-size: 23px;
+    }
+
+    .navbar {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .navbar a {
+        font-size: 9px;
+    }
+
+    .header-button {
+        padding: 10px 12px;
+        font-size: 8px;
+    }
+
+    .hero {
+        height: 650px;
+        min-height: 570px;
+    }
+
+    .hero-content {
+        padding: 0 7%;
+    }
+
+    .hero-content h1 {
+        font-size: 52px;
+    }
+
+    .hero-bottom {
+        left: 5%;
+        right: 5%;
+        font-size: 7px;
+        gap: 15px;
+    }
+
+    .section-padding {
+        padding: 65px 6%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .section-heading h2,
+    .about-content h2 {
+        font-size: 37px;
+    }
+
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-card {
+        height: 300px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image {
+        height: 280px;
+    }
+
+    .car-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .car-image {
+        height: 160px;
+    }
+
+    .car-info {
+        padding: 15px 12px;
+    }
+
+    .car-info h3 {
+        font-size: 20px;
+    }
+
+    .car-description li {
+        font-size: 9px;
+    }
+
+    .car-description {
+        min-height: 85px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    .closing-bottom {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-bottom {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 450px) {
+    .car-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .car-image {
+        height: 220px;
+    }
+
+    .car-info {
+        padding: 20px;
+    }
+
+    .car-info h3 {
+        font-size: 24px;
+    }
+
+    .car-description {
+        min-height: auto;
+    }
+
+    .hero-content h1 {
+        font-size: 44px;
+    }
+
+    .hero-bottom span {
+        max-width: 45%;
+        line-height: 1.6;
+    }
+
+    .footer-links {
+        gap: 18px;
+    }
+
+    .closing-section {
+        padding: 75px 6% 25px;
+    }
+
+    .closing-content h2 {
+        font-size: 38px;
+    }
+
+    .closing-bottom {
+        margin-top: 55px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .footer {
+        padding: 50px 6% 22px;
+    }
+
+    .footer-description {
+        font-size: 10px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        line-height: 1.8;
+    }
+}
